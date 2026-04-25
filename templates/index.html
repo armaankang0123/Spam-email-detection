@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Detector </title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="hud-container">
+    <div class="hud-card">
+        <header>
+            <div class="status">Email Detector: Online <span class="blink">●</span></div>
+            <h1>Email Detector </h1>
+        </header>
+
+        <form action="/predict" method="POST">
+            <div class="input-section">
+                <textarea name="message" placeholder="[ INPUT_DATA_STREAM ]" required autocomplete="off" rows="4"></textarea>
+            </div>
+            <button type="submit">Execute Analysis</button>
+        </form>
+
+        <div class="result-display">
+            {% if prediction %}
+            <div class="prediction {% if 'Spam' in prediction %}spam{% else %}ham{% endif %}">
+                {% if 'Spam' in prediction %}
+                <i data-lucide="shield-alert" class="icon"></i>
+                {% else %}
+                <i data-lucide="shield-check" class="icon"></i>
+                {% endif %}
+                <span>[ RESULT: {{ prediction }} ]</span>
+            </div>
+            {% endif %}
+        </div>
+
+        <footer>
+            <p> SECURE_ACCESS_GRANTED</p>
+        </footer>
+    </div>
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
